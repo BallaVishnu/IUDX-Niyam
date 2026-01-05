@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Compass - Know Your Rights</title>
+    <style>
+        :root {
+            --primary: #2d7a7a;
+            --primary-light: #3d9fa0;
+            --primary-dark: #1f5a5a;
+            --accent: #e8755f;
+            --accent-light: #f0a89a;
+            --neutral-bg: #fafaf8;
+            --neutral-surface: #ffffff;
+            --neutral-text: #1a1a1a;
+            --neutral-text-light: #6b6b6b;
+            --success: #4a9d6f;
+            --warning: #d4a574;
+            --error: #c94c4c;
+            --border: #e5e5e0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f3;
+            color: var(--neutral-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header & Hero */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--neutral-text);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--neutral-text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--neutral-surface);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--neutral-text);
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"],
+        select {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--neutral-text);
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(45, 122, 122, 0.1);
+            background: linear-gradient(135deg, #ffffff 0%, #f9f8f6 100%);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d7a7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #d96a55;
+            transform: translateY(-2px);
+        }
+
+        /* Results Section */
+        .results {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .result-card {
+            background: var(--neutral-surface);
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .result-card.info {
+            border-left-color: var(--primary);
+        }
+
+        .result-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .result-card.success {
+            border-left-color: var(--success);
+        }
+
+        .result-card h3 {
+            color: var(--neutral-text);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card-icon {
+            font-size: 1.4rem;
+        }
+
+        .result-card p {
+            color: var(--neutral-text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1.25rem 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            color: var(--neutral-text-light);
+            line-height: 1.7;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--neutral-text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .empty-state h2 {
+            color: var(--neutral-text);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: rgba(232, 117, 95, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: var(--neutral-text-light);
+            line-height: 1.8;
+        }
+
+        .disclaimer strong {
+            color: var(--neutral-text);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .input-section {
+                padding: 1.75rem;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+            }
+
+            input[type="text"],
+            select,
+            .btn {
+                width: 100%;
+            }
+
+            .result-card {
+                padding: 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-badge.urgent {
+            background: rgba(201, 76, 76, 0.15);
+            color: var(--error);
+        }
+
+        .status-badge.important {
+            background: rgba(212, 165, 116, 0.15);
+            color: var(--warning);
+        }
+
+        .status-badge.info {
+            background: rgba(45, 122, 122, 0.15);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚖️</span>
+                <span>Legal Compass</span>
+            </div>
+            <p style="margin: 0; font-size: 0.9rem; opacity: 0.9;">Know your legal requirements</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Your Legal Compliance Guide</h1>
+            <p>Select a use case to see step-by-step legal requirements and what you need to do to complete it properly.</p>
+        </div>
+
+        <div class="input-section">
+            <form id="legalForm">
+                <div class="form-group">
+                    <label for="jurisdictionSelect">Select Your Country</label>
+                    <select id="jurisdictionSelect">
+                        <option value="india">🇮🇳 India</option>
+                        <option value="uk">🇬🇧 United Kingdom</option>
+                        <option value="us">🇺🇸 United States</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="useCaseSelect">What do you need to do?</label>
+                    <div class="input-wrapper">
+                        <select id="useCaseSelect">
+                            <option value="">-- Select a use case --</option>
+                            <option value="car-purchase">🚗 Purchase a Car</option>
+                            <option value="business-registration">🏢 Start a Business</option>
+                            <option value="rental-property">🏠 Rent Out Property</option>
+                            <option value="employee-hiring">👥 Hire an Employee</option>
+                            <option value="freelance-invoicing">💼 Work as a Freelancer</option>
+                            <option value="marriage-registration">💍 Register Marriage</option>
+                            <option value="shop-license">🛍️ Open a Shop/Retail Store</option>
+                            <option value="export-import">📦 Start Import-Export Business</option>
+                            <option value="inheritance">📄 Handle Property Inheritance</option>
+                            <option value="divorce">⚖️ File for Divorce</option>
+                        </select>
+                        <button type="button" class="btn btn-primary" id="submitBtn">
+                            <span>Show Steps</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="resultsContainer"></div>
+
+        <div class="disclaimer">
+            <strong>⚠️ Disclaimer:</strong> This tool provides general legal information based on public sources. It is not a substitute for professional legal advice. Always consult with a qualified legal professional for specific guidance tailored to your situation.
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('legalForm');
+        const useCaseInput = document.getElementById('useCaseInput');
+        const jurisdictionSelect = document.getElementById('jurisdictionSelect');
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        // Sample legal database
+        const legalDatabase = {
+            india: {
+                'car-purchase': {
+                    title: 'Motor Vehicles Act, 1988 & Registration Requirements',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📋',
+                            title: 'Vehicle Registration (Form 20)',
+                            description: 'All new vehicles must be registered with RTO within mandatory timeframe.',
+                            requirements: [
+                                'Submit Form 20 at nearest RTO',
+                                'Provide proof of identity and address',
+                                'Present chassis pencil print and proof of PAN (if vehicle > Rs. 4 lakhs)',
+                                'Obtain inspection certificate',
+                                'Get permanent registration number'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🚗',
+                            title: 'Insurance Requirements',
+                            description: 'Third-party motor insurance is mandatory before registration.',
+                            requirements: [
+                                'Obtain valid motor insurance policy',
+                                'Coverage must be active before vehicle registration',
+                                'Provides financial protection against third-party liabilities',
+                                'PUC (Pollution Under Control) certificate required'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '✅',
+                            title: 'Documentation Checklist',
+                            description: 'Essential documents needed for the purchase process.',
+                            requirements: [
+                                'Sales certificate from dealership',
+                                'Invoice or purchase agreement',
+                                'Proof of identity (Aadhar, PAN, Passport)',
+                                'Proof of address (utility bill, rental agreement)',
+                                'Form 21 and Form 22 (if applicable)',
+                                'Attested copy of insurance policy',
+                                'PAN card (for vehicles > Rs. 4 lakhs)',
+                                'Affidavit on non-judicial stamp paper (if applicable)'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '🏦',
+                            title: 'Hire-Purchase & Financing',
+                            description: 'Special provisions under Section 51 for financed vehicles.',
+                            requirements: [
+                                'Financier details must be recorded in registration certificate',
+                                'No ownership transfer without written consent from financier',
+                                'Obtain No Objection Certificate (NOC) from financier for registration changes',
+                                'Financier must respond within 7 days of NOC request',
+                                'Form 34 required if vehicle is under bank loan'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '⚠️',
+                            title: 'Tax & Compliance',
+                            description: 'Financial and regulatory obligations.',
+                            requirements: [
+                                'Pay GST (5% on vehicle, 18% on accessories)',
+                                'Applicable road tax to state government',
+                                'Compliance certificate from emissions standards',
+                                'Registration fee as per state regulations',
+                                'Driving license required (minimum age: 18 years)'
+                            ]
+                        }
+                    ]
+                },
+                'business-registration': {
+                    title: 'How to Start a Business in India',
+                    subtitle: 'Step-by-step guide to legal business registration',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📝',
+                            title: 'Step 1: Choose Your Business Structure',
+                            description: 'Decide between Sole Proprietorship, Partnership, LLP, or Private Limited Company.',
+                            requirements: [
+                                'Sole Proprietorship: Simplest form, no separate legal entity',
+                                'Partnership: 2+ partners needed, must register partnership deed',
+                                'LLP (Limited Liability Partnership): Good for professional firms, requires min. 2 partners',
+                                'Private Company: Most formal, requires minimum 2 shareholders and 1 director'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '🆔',
+                            title: 'Step 2: Get Digital Signature & DIN (for Company)',
+                            description: 'Required for online filing with Ministry of Corporate Affairs.',
+                            requirements: [
+                                'Apply for Digital Signature Certificate (DSC) from authorized authority',
+                                'Each director needs a Director Identification Number (DIN)',
+                                'DIN is obtained from MCA portal free of cost',
+                                'DSC takes 2-3 days to obtain (costs ~₹2000-4000)'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 3: Register Company with MCA',
+                            description: 'File incorporation documents with Ministry of Corporate Affairs.',
+                            requirements: [
+                                'File Form INC-32 (for Private Limited) with MCA',
+                                'Submit Memorandum of Association (MOA) and Articles of Association (AOA)',
+                                'Pay registration fees (₹500-5000 depending on authorized capital)',
+                                'Obtain Certificate of Incorporation (CIN) - proof of legal registration',
+                                'Processing takes 3-7 working days'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📊',
+                            title: 'Step 4: Register for GST (If Applicable)',
+                            description: 'Mandatory if annual turnover exceeds ₹40 lakhs (₹20 lakhs for services).',
+                            requirements: [
+                                'Apply on GST portal (gst.gov.in) using GSTIN registration form',
+                                'Keep PAN, Aadhar, and incorporation certificate ready',
+                                'Submit ITR if business is 6+ months old',
+                                'GST registration is free and takes 3-5 days',
+                                'You will receive a GSTIN (16-digit unique identifier)'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '🏦',
+                            title: 'Step 5: Open Business Bank Account',
+                            description: 'Keep business and personal finances separate.',
+                            requirements: [
+                                'Visit bank with incorporation certificate and CIN',
+                                'Provide PAN, GST certificate, and director identification',
+                                'Submit board resolution for bank account opening',
+                                'Complete KYC verification with bank',
+                                'Account opens within 3-5 working days'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📄',
+                            title: 'Step 6: Maintain Statutory Compliance',
+                            description: 'Ongoing legal requirements to keep your business valid.',
+                            requirements: [
+                                'File annual GST returns (monthly/quarterly filings)',
+                                'File Income Tax returns within due date (31st July for companies)',
+                                'Hold annual board meetings and maintain minutes',
+                                'File annual Form AOC-4 with MCA (within 30 days of AGM)',
+                                'Keep financial records for 8 years as per Companies Act'
+                            ]
+                        }
+                    ]
+                },
+                'rental-property': {
+                    title: 'How to Legally Rent Out Your Property in India',
+                    subtitle: 'Step-by-step guide to property rental compliance',
+                    laws: [
+                        {
+                            type: 'success',
+                            icon: '🏠',
+                            title: 'Step 1: Verify Property Ownership & Documents',
+                            description: 'Ensure you have full legal right to rent the property.',
+                            requirements: [
+                                'Check property title is in your name (from registration certificate)',
+                                'Verify property tax payments are current',
+                                'Get copy of property deed from Sub-Registrar office',
+                                'Check for any pending mortgages or liens with the bank',
+                                'Obtain NOC (No Objection Certificate) if property is mortgaged'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📋',
+                            title: 'Step 2: Draft a Proper Rental Agreement',
+                            description: 'Written agreement protects both landlord and tenant.',
+                            requirements: [
+                                'Use state-specific rental agreement template (laws vary by state)',
+                                'Clearly mention rent amount, due date, and payment method',
+                                'Specify security deposit amount (typically 2-3 months rent)',
+                                'Define notice period for vacating (30-90 days as per state)',
+                                'Include maintenance responsibilities and utility bills payment',
+                                'Have both parties sign in presence of 2 witnesses on stamp paper'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '💰',
+                            title: 'Step 3: Collect Security Deposit & Initial Documents',
+                            description: 'Protect yourself by getting proper documentation.',
+                            requirements: [
+                                'Collect security deposit in bank transfer (maintain proof)',
+                                'Take tenant\'s copies of ID proof (Aadhar/PAN) and address proof',
+                                'Verify tenant employment (contact employer if needed)',
+                                'Take photographs of property condition before handing over',
+                                'Get written receipt for deposit and rent paid'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📄',
+                            title: 'Step 4: Register Tenancy with Local Authorities',
+                            description: 'Some states require tenancy registration.',
+                            requirements: [
+                                'Check if your state requires rent agreement registration',
+                                'Maharashtra, Tamil Nadu, Delhi have mandatory registration',
+                                'Register at Sub-Registrar office (same place as property deed)',
+                                'Pay nominal registration fee (usually ₹100-500)',
+                                'Registration provides legal proof if dispute arises'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📊',
+                            title: 'Step 5: Maintain Records & Pay Taxes',
+                            description: 'Rental income must be reported for taxation.',
+                            requirements: [
+                                'Maintain rent payment receipts for all months',
+                                'Report rental income in annual Income Tax return',
+                                'Deduct house tax, maintenance costs, and interest paid',
+                                'Keep maintenance bills and expense receipts for 8 years',
+                                'If rent > 50,000/month, tenant must provide PAN for TDS deduction'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '✅',
+                            title: 'Step 6: End Tenancy Properly',
+                            description: 'Legal procedure to evict tenant and return deposit.',
+                            requirements: [
+                                'Give written notice of non-renewal (period varies by state: 30-90 days)',
+                                'If tenant defaults rent, issue reminder notice before legal action',
+                                'Return security deposit within 30 days of tenant vacating',
+                                'Deduct repairs/damages from deposit (provide itemized list)',
+                                'Conduct final property inspection with tenant present',
+                                'If dispute, approach local rent tribunal (no legal fee required)'
+                            ]
+                        }
+                    ]
+                },
+                'employee-hiring': {
+                    title: 'How to Legally Hire an Employee in India',
+                    subtitle: 'Step-by-step guide to compliant employee onboarding',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '👥',
+                            title: 'Step 1: Prepare Job Description & Offer Letter',
+                            description: 'Clear documentation of role and expectations.',
+                            requirements: [
+                                'Write detailed job description with responsibilities',
+                                'Prepare offer letter with salary, benefits, and joining date',
+                                'Mention probation period (typically 3-6 months)',
+                                'Clearly state work location and working hours',
+                                'Get HR/Management approval before sending offer'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Collect Required Documents from Employee',
+                            description: 'Essential documents for employee records.',
+                            requirements: [
+                                'Aadhaar Card (copy and verification)',
+                                'PAN Card (Income Tax identification)',
+                                'Bank account details (for salary transfer)',
+                                'Address proof (utility bill or rental agreement)',
+                                'Educational certificates and previous employment records',
+                                'Medical fitness certificate (if required for role)'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🏢',
+                            title: 'Step 3: Register with Government Authorities',
+                            description: 'Mandatory registrations for employer.',
+                            requirements: [
+                                'Register employer with EPFO (Employees Provident Fund)',
+                                'Register with ESIC (Employees State Insurance Corporation) if >10 employees',
+                                'Get Establishment Code from Labour Department',
+                                'Register under Shops & Establishments Act in your state',
+                                'Display statutory notices in workplace (working hours, rules, etc.)'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📝',
+                            title: 'Step 4: Create Employment Contract',
+                            description: 'Legal agreement defining terms of employment.',
+                            requirements: [
+                                'Draft service agreement covering duties, salary, and benefits',
+                                'Include clauses on confidentiality and non-compete (if applicable)',
+                                'Specify notice period for resignation and termination',
+                                'Mention leave policy (casual, sick, earned leave)',
+                                'Define performance review schedule and appraisal process',
+                                'Both employee and employer sign on stamp paper'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '💰',
+                            title: 'Step 5: Set Up Salary & Compliance Structure',
+                            description: 'Proper salary structure and deductions.',
+                            requirements: [
+                                'Break down salary (basic, DA, HRA, allowances)',
+                                'Calculate PF contribution (12% by employer, 12% by employee)',
+                                'Calculate ESIC contribution (if applicable)',
+                                'Deduct Income Tax (TDS) as per employee tax slab',
+                                'Provide salary slip showing gross and net pay monthly',
+                                'Maintain payroll records for minimum 5 years'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '✅',
+                            title: 'Step 6: Maintain Statutory Compliance Ongoing',
+                            description: 'Continuous legal obligations as employer.',
+                            requirements: [
+                                'File monthly ESI and PF returns on time',
+                                'File annual Form 16 for income tax before 31st May',
+                                'Conduct mandatory workplace safety training',
+                                'Maintain leave register and attendance records',
+                                'Conduct annual appraisals and salary reviews',
+                                'Ensure workplace safety compliance and file accident reports if needed'
+                            ]
+                        }
+                    ]
+                },
+                'freelance-invoicing': {
+                    title: 'How to Work as a Freelancer Legally in India',
+                    subtitle: 'Step-by-step guide to freelance compliance and taxation',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '💼',
+                            title: 'Step 1: Get Your PAN & Tax Registration',
+                            description: 'Tax identification for freelance income.',
+                            requirements: [
+                                'Apply for PAN (Permanent Account Number) online at e-filing portal',
+                                'No cost - application is free',
+                                'PAN is issued within 15-20 days',
+                                'Use PAN on all invoices and tax documents',
+                                'Sole proprietor model - you are the business'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📋',
+                            title: 'Step 2: Register for GST (If Eligible)',
+                            description: 'Mandatory if annual turnover exceeds ₹40 lakhs.',
+                            requirements: [
+                                'Not mandatory if turnover < ₹40 lakhs per year',
+                                'Voluntary registration available even below threshold',
+                                'GSTIN is 15-digit number - apply on gst.gov.in',
+                                'GST registration is free',
+                                'Once registered, must file monthly/quarterly GST returns'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '🏦',
+                            title: 'Step 3: Open Business Bank Account',
+                            description: 'Separate account for business transactions.',
+                            requirements: [
+                                'Open bank account in your name (sole proprietor)',
+                                'Provide PAN, Aadhar, and address proof',
+                                'Get GST certificate if registered',
+                                'Use this account only for client payments and business expenses',
+                                'Keep personal and business money separate for accounting'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📝',
+                            title: 'Step 4: Create Professional Invoices',
+                            description: 'Proper invoice format protects both parties.',
+                            requirements: [
+                                'Include your name, PAN, and bank details',
+                                'Invoice number (serial and date)',
+                                'Client name and address',
+                                'Service description with amount',
+                                'Add GST (18% standard rate) if registered',
+                                'Include payment terms (due date, bank details for transfer)'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '💰',
+                            title: 'Step 5: Maintain Financial Records',
+                            description: 'Documentation required for tax filing.',
+                            requirements: [
+                                'Keep all invoices issued (digital copies acceptable)',
+                                'Record all income received in month',
+                                'Maintain expense receipts (internet, software, equipment)',
+                                'Keep bank statements showing client payments',
+                                'Maintain records for minimum 6 years',
+                                'Use accounting software (free options: Wave, Zoho)',
+                                'Track GST input and output if registered'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📄',
+                            title: 'Step 6: File Annual Income Tax Return',
+                            description: 'Legal requirement to report income.',
+                            requirements: [
+                                'File ITR-3 (Profit & Loss from Business) if turnover > ₹50 lakhs',
+                                'File ITR-4 if turnover < ₹50 lakhs (simpler form)',
+                                'Filing deadline: 31st July every year',
+                                'Deductible expenses: internet, software subscriptions, equipment depreciation',
+                                'No need to pay estimated tax if freelance income is only income source',
+                                'Maintain books of accounts if turnover > ₹1 crore'
+                            ]
+                        }
+                    ]
+                },
+                'marriage-registration': {
+                    title: 'How to Register Your Marriage in India',
+                    subtitle: 'Step-by-step legal marriage registration guide',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '💍',
+                            title: 'Step 1: Understand Legal Framework',
+                            description: 'Know which law applies to your marriage.',
+                            requirements: [
+                                'Hindu Marriage Act (Hindu, Buddhist, Sikh religions)',
+                                'Muslim Personal Law (for Muslim marriages)',
+                                'Special Marriage Act (for inter-religion or civil marriages)',
+                                'Christian Marriage Act (for Christian marriages)',
+                                'Parsi Marriage Act (for Parsi marriages)',
+                                'Marriage registration is optional for religious marriages but recommended for legal proof'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Collect Required Documents',
+                            description: 'Documents needed for marriage registration.',
+                            requirements: [
+                                'Birth certificates of both spouses (or age proof)',
+                                'Aadhaar cards of both spouses',
+                                'Marriage invitation card (with date and venue)',
+                                '2 photographs of couple together (4x6 size)',
+                                'Affidavit sworn by bride and groom',
+                                '3 witness signatures (relatives or close friends - 18+ years old)'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🏛️',
+                            title: 'Step 3: Apply at Sub-Registrar Office',
+                            description: 'File registration application with local authority.',
+                            requirements: [
+                                'Visit Sub-Registrar office in district where marriage took place',
+                                'Submit Form 20 (for registration) or Form 18 (for special marriages)',
+                                'Pay application fee (₹50-100 depending on state)',
+                                'Both bride and groom should appear in person if possible',
+                                'Submit all documents in original + 2 copies'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '⏳',
+                            title: 'Step 4: Wait for Verification Period',
+                            description: 'Notice period for public objections.',
+                            requirements: [
+                                'Registrar issues a public notice for 30 days',
+                                'Notice displayed at Sub-Registrar office',
+                                'Public can file objections if any (very rare)',
+                                'After 30 days with no objections, registration is finalized',
+                                'Fast-track registration possible with written consent from both parties'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📜',
+                            title: 'Step 5: Receive Marriage Certificate',
+                            description: 'Legal proof of marriage.',
+                            requirements: [
+                                'Marriage certificate issued after 30-day notice period',
+                                'Original certificate + multiple copies given',
+                                'Certificate contains names, dates, witnesses, registrar signature',
+                                'Valid for all legal purposes (visa, property, inheritance)',
+                                'Certified copies can be obtained anytime from registrar office'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '⚠️',
+                            title: 'Step 6: Important - Registration Timing',
+                            description: 'When to register your marriage.',
+                            requirements: [
+                                'Ideally register marriage within 1-3 months of solemnization',
+                                'Registration allowed up to 1 year with simple procedure',
+                                'After 1 year, requires court order and affidavit (time-consuming)',
+                                'No legal limit for registration, but early is better',
+                                'Registration is completely free after first application fee'
+                            ]
+                        }
+                    ]
+                },
+                'shop-license': {
+                    title: 'How to Open a Shop/Retail Store Legally in India',
+                    subtitle: 'Step-by-step guide to retail business compliance',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '🛍️',
+                            title: 'Step 1: Choose Business Structure & Location',
+                            description: 'Decide on business type and find suitable location.',
+                            requirements: [
+                                'Decide: Sole proprietor, Partnership, or Company',
+                                'Choose location zoned for commercial use',
+                                'Check zoning laws - some areas restrict retail shops',
+                                'Get owner\'s permission (purchase or lease property)',
+                                'Verify property is free from encroachment and disputes'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Register with Shops & Establishment Act',
+                            description: 'Mandatory registration in your state.',
+                            requirements: [
+                                'Apply at local Municipal Corporation or Panchayat office',
+                                'Submit application with shop details and owner information',
+                                'Provide proof of location (lease/ownership document)',
+                                'Pay registration fee (₹500-2000 depending on state)',
+                                'Get registration certificate and shop number',
+                                'Valid for 5 years, renewal required before expiry'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🏛️',
+                            title: 'Step 3: Get Trade License & Property Tax',
+                            description: 'Municipal compliance for shop operation.',
+                            requirements: [
+                                'Apply for Trade License from Municipal Corporation',
+                                'Provide shop establishment registration copy',
+                                'Pay trade license fee (₹500-5000 depending on shop size)',
+                                'Register property for tax purposes with municipal office',
+                                'Get property tax ID and pay annual property tax',
+                                'Keep renewal current - shops operate on valid licenses only'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📝',
+                            title: 'Step 4: Get PAN & Register for GST',
+                            description: 'Tax registration for business.',
+                            requirements: [
+                                'Get PAN (Permanent Account Number) from Income Tax Department',
+                                'If annual turnover > ₹40 lakhs, GST registration is mandatory',
+                                'Retail shops usually fall under 5-18% GST rate',
+                                'Register at gst.gov.in and get GSTIN',
+                                'Display GST registration number on shop and invoices',
+                                'File monthly/quarterly GST returns'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '🏦',
+                            title: 'Step 5: Open Business Bank Account',
+                            description: 'Dedicated account for business transactions.',
+                            requirements: [
+                                'Visit bank with PAN, shop registration, and owner ID',
+                                'Open account in shop name (if registered as entity)',
+                                'Maintain records of all shop transactions',
+                                'Use for inventory purchases and sales transactions',
+                                'Keep business and personal money separate'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '✅',
+                            title: 'Step 6: Maintain Statutory Compliance',
+                            description: 'Ongoing legal requirements.',
+                            requirements: [
+                                'Display shop hours and labor law notices clearly',
+                                'Maintain shop hygiene and safety standards',
+                                'Keep product bills and receipts for 5 years',
+                                'File annual Income Tax return',
+                                'Pay annual property tax on time',
+                                'Renew shop registration, trade license, and GST when required',
+                                'If hiring employees, register with ESIC and EPFO'
+                            ]
+                        }
+                    ]
+                },
+                'export-import': {
+                    title: 'How to Start Import-Export Business in India',
+                    subtitle: 'Step-by-step guide to export-import compliance',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📦',
+                            title: 'Step 1: Register as Business & Get PAN',
+                            description: 'Basic business registration.',
+                            requirements: [
+                                'Register as Sole Proprietor, Partnership, or Private Limited',
+                                'Get PAN (Permanent Account Number) from Income Tax',
+                                'Get DSC (Digital Signature Certificate) for online filings',
+                                'Register business address with MCA/local authorities',
+                                'Finalize import-export products and suppliers'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Apply for IEC (Importer-Exporter Code)',
+                            description: 'Mandatory code for import-export activities.',
+                            requirements: [
+                                'IEC is unique identifier issued by DGFT (Directorate General of Foreign Trade)',
+                                'Apply online at dgft.gov.in',
+                                'Required documents: PAN, business registration, bank account',
+                                'Processing time: 3-7 working days',
+                                'IEC is free and valid for lifetime (no renewal needed)',
+                                'Cannot import/export without valid IEC'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🏛️',
+                            title: 'Step 3: Register with Customs Authority',
+                            description: 'Registration with port customs office.',
+                            requirements: [
+                                'Notify customs office at port where you will clear goods',
+                                'Submit IEC and business details to nearest custom house',
+                                'Appoint clearing and forwarding agent (C&F agent)',
+                                'C&F agent handles customs clearance at ports',
+                                'Pay registration fee to customs authority (varies by port)'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '💰',
+                            title: 'Step 4: Get GST Registration & Bank Account',
+                            description: 'Tax registration and financial setup.',
+                            requirements: [
+                                'GST registration is mandatory for import-export business',
+                                'Get GSTIN from gst.gov.in within 30 days of IEC approval',
+                                'Import duty varies by product (5-20% typically)',
+                                'Open bank account in business name',
+                                'Maintain separate accounts for import and export transactions'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📝',
+                            title: 'Step 5: Understand Key Documents & Licenses',
+                            description: 'Documentation required for import-export.',
+                            requirements: [
+                                'Bill of Lading (shipping document from courier)',
+                                'Invoice from supplier (proforma or actual)',
+                                'Packing List (detailed list of goods)',
+                                'Import License (if product is restricted)',
+                                'Certificate of Origin (for special trade agreements)',
+                                'Insurance Certificate (for shipment insurance)',
+                                'Some products need special approvals (electronics, food, chemicals)'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '⚠️',
+                            title: 'Step 6: File Returns & Maintain Compliance',
+                            description: 'Ongoing legal obligations.',
+                            requirements: [
+                                'File GST returns monthly (GSTR-1 and GSTR-3B)',
+                                'File Shipping Bills (for exports) and Bill of Entry (for imports)',
+                                'Maintain inventory records with GST-compliant format',
+                                'File annual Income Tax return',
+                                'Keep all import-export documents for 6 years',
+                                'Comply with foreign exchange regulations (RBI rules)',
+                                'Some products need quality certificates from govt agencies'
+                            ]
+                        }
+                    ]
+                },
+                'inheritance': {
+                    title: 'How to Handle Property Inheritance in India',
+                    subtitle: 'Step-by-step guide to inheriting property legally',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📄',
+                            title: 'Step 1: Understand Inheritance Laws',
+                            description: 'Know which law applies based on religion.',
+                            requirements: [
+                                'Hindu Succession Act applies to Hindus, Buddhists, Sikhs',
+                                'Muslim Personal Law applies to Muslims (different for Shia & Sunni)',
+                                'Indian Succession Act applies to Christians and others',
+                                'If deceased left a will, it overrides succession laws',
+                                'Different succession rules for sons, daughters, spouses'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Check if Will Exists',
+                            description: 'Determine if deceased left a written will.',
+                            requirements: [
+                                'Search house documents for written will',
+                                'Check with lawyer if deceased was in contact with one',
+                                'Ask bank and insurance companies (they may have will copies)',
+                                'Check with testamentary executor (if named in will)',
+                                'If no will found, legal heirs inherit as per succession laws'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📜',
+                            title: 'Step 3: Get Death Certificate & Legal Heirship',
+                            description: 'Official documentation of death and heirship.',
+                            requirements: [
+                                'Get death certificate from municipal/gram panchayat',
+                                'Apply for legal heirship certificate from District Court',
+                                'Submit death certificate, ID proof, address proof',
+                                'Affidavit from legal heirs confirming relationships',
+                                'Court issues legal heirship certificate (proof of rights)',
+                                'Processing time: 1-3 months'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '👨‍⚖️',
+                            title: 'Step 4: Get Succession Certificate (If Applicable)',
+                            description: 'Legal authority to collect deceased\'s assets.',
+                            requirements: [
+                                'Succession certificate issued by District Court',
+                                'Needed to claim bank accounts, securities, insurance',
+                                'Not required for property transfer (use legal heirship instead)',
+                                'Apply if deceased had bank accounts, investments, insurance',
+                                'Submit death certificate, will (if any), heirship proof',
+                                'Processing time: 3-6 months'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '🏠',
+                            title: 'Step 5: Transfer Property Title',
+                            description: 'Official process to register property in your name.',
+                            requirements: [
+                                'Visit Sub-Registrar office where property is located',
+                                'Submit mutation application (Form 20)',
+                                'Provide original property deed and death certificate',
+                                'Submit legal heirship certificate',
+                                'Pay nominal mutation fee (₹100-500)',
+                                'Property is registered in heir\'s name (takes 1-2 months)'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '💰',
+                            title: 'Step 6: Pay Taxes & Settle Liabilities',
+                            description: 'Financial obligations after inheritance.',
+                            requirements: [
+                                'Pay outstanding property tax arrears',
+                                'Settle utility bills (electricity, water, gas)',
+                                'Inheritance is not taxable for heirs in India (no inheritance tax)',
+                                'But property may have capital gains tax if sold later',
+                                'Check for pending mortgages or loans on property',
+                                'Obtain NOC from bank if mortgage exists'
+                            ]
+                        }
+                    ]
+                },
+                'divorce': {
+                    title: 'How to File for Divorce in India',
+                    subtitle: 'Step-by-step guide to legal divorce process',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '⚖️',
+                            title: 'Step 1: Understand Types of Divorce',
+                            description: 'Know your divorce options.',
+                            requirements: [
+                                'Contested Divorce: When one spouse opposes (court decides)',
+                                'Uncontested Divorce: When both agree (faster, simpler)',
+                                'Mutual Consent Divorce: Both agree on terms (fastest)',
+                                'Grounds-based Divorce: Based on cruelty, adultery, desertion (1+ years)',
+                                'Different procedures for different religions (Hindu, Muslim, Christian Act)'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '📋',
+                            title: 'Step 2: Try Marriage Counseling (Optional)',
+                            description: 'Many courts encourage reconciliation attempts.',
+                            requirements: [
+                                'Consider marriage counselor or mediator',
+                                'Courts may suggest this before proceeding',
+                                'Counseling is completely optional and confidential',
+                                'If both parties agree, can help reach settlement',
+                                'If not working, you can proceed with divorce filing'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '🏛️',
+                            title: 'Step 3: File Divorce Petition with Court',
+                            description: 'Official divorce application.',
+                            requirements: [
+                                'File petition in Family Court where either spouse resides',
+                                'Hire family lawyer (strongly recommended)',
+                                'Prepare divorce petition with grounds for divorce',
+                                'For mutual consent: both sign joint petition',
+                                'Submit documents: marriage certificate, ID, address proof',
+                                'Court issues notice to respondent (other spouse)',
+                                'Court fee varies (₹500-2000 depending on grounds)'
+                            ]
+                        },
+                        {
+                            type: 'info',
+                            icon: '📝',
+                            title: 'Step 4: Settlement on Alimony & Child Custody',
+                            description: 'Decide financial and custody arrangements.',
+                            requirements: [
+                                'Alimony (maintenance): Monthly payment if one spouse dependent',
+                                'Child Custody: Usually given to mother (can be joint)',
+                                'Child Support: Parent without custody pays child maintenance',
+                                'Property Settlement: Divide assets and liabilities',
+                                'If mutual consent: Both prepare written settlement agreement',
+                                'If contested: Court decides after hearing both sides'
+                            ]
+                        },
+                        {
+                            type: 'success',
+                            icon: '⏳',
+                            title: 'Step 5: Waiting Period & Court Approval',
+                            description: 'Mandatory waiting before final divorce.',
+                            requirements: [
+                                'Mutual Consent: 6-month waiting period, then divorce finalized',
+                                'Contested Divorce: Can take 1-3 years (depends on complexity)',
+                                'Court holds multiple hearings to settle disputes',
+                                'Both parties can file evidence and witness statements',
+                                'Judge issues final divorce order once all conditions met'
+                            ]
+                        },
+                        {
+                            type: 'warning',
+                            icon: '📜',
+                            title: 'Step 6: Get Divorce Decree & Update Records',
+                            description: 'Final documentation and legal updates.',
+                            requirements: [
+                                'Court issues Divorce Decree (official order)',
+                                'Original decree given to both parties',
+                                'Certified copies obtained from court',
+                                'Register divorce with municipal corporation',
+                                'Update PAN records, passport, driving license',
+                                'Change bank account details and property documents',
+                                'Decree is final - you can remarry legally'
+                            ]
+                        }
+                    ]
+                }
+            },
+            uk: {
+                'car-purchase': {
+                    title: 'UK Motor Vehicle Regulations',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📋',
+                            title: 'Vehicle Registration (DVLA)',
+                            description: 'Register vehicle with DVLA within required timeframe.',
+                            requirements: [
+                                'Submit V5C registration form',
+                                'Provide proof of identity',
+                                'Pay vehicle tax based on emissions',
+                                'Obtain number plate',
+                                'Register keeper details with DVLA'
+                            ]
+                        }
+                    ]
+                }
+            },
+            us: {
+                'car-purchase': {
+                    title: 'UK Motor Vehicle Regulations',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📋',
+                            title: 'Vehicle Registration (DVLA)',
+                            description: 'Register vehicle with DVLA within required timeframe.',
+                            requirements: [
+                                'Submit V5C registration form',
+                                'Provide proof of identity',
+                                'Pay vehicle tax based on emissions',
+                                'Obtain number plate',
+                                'Register keeper details with DVLA'
+                            ]
+                        }
+                    ]
+                }
+            },
+            us: {
+                'car purchase': {
+                    title: 'US Motor Vehicle Regulations (State-dependent)',
+                    laws: [
+                        {
+                            type: 'info',
+                            icon: '📋',
+                            title: 'State Registration',
+                            description: 'Vehicle registration varies by state.',
+                            requirements: [
+                                'Register with state DMV',
+                                'Obtain license plate',
+                                'Get vehicle inspection certificate',
+                                'Proof of insurance required',
+                                'Pay registration and license fees'
+                            ]
+                        }
+                    ]
+                }
+            }
+        };
+
+        function getResults(useCase, jurisdiction) {
+            // useCase now comes from dropdown, so it's already the key
+            if (!legalDatabase[jurisdiction] || !legalDatabase[jurisdiction][useCase]) {
+                return null;
+            }
+            return legalDatabase[jurisdiction][useCase];
+        }
+
+        function renderResults(data) {
+            if (!data) {
+                resultsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h2>No results found</h2>
+                        <p>Try searching for a different use case. Currently supporting: car purchase, business registration, rental property</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<h2 style="color: var(--neutral-text); margin-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700;">${data.title}</h2>`;
+            if (data.subtitle) {
+                html += `<p style="color: var(--neutral-text-light); margin-bottom: 2rem; font-size: 1rem;">${data.subtitle}</p>`;
+            }
+            html += '<div class="results">';
+
+            data.laws.forEach(law => {
+                html += `
+                    <div class="result-card ${law.type}">
+                        <h3>
+                            <span class="card-icon">${law.icon}</span>
+                            ${law.title}
+                        </h3>
+                        <p>${law.description}</p>
+                        <ul class="checklist">
+                            ${law.requirements.map(req => `<li>${req}</li>`).join('')}
+                        </ul>
+                        <span class="status-badge ${law.type === 'warning' ? 'important' : 'info'}">
+                            ${law.type === 'warning' ? '⚠️ Important' : '✓ Required'}
+                        </span>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            resultsContainer.innerHTML = html;
+        }
+
+        const useCaseSelect = document.getElementById('useCaseSelect');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function displayResults() {
+            const useCase = useCaseSelect.value;
+            const jurisdiction = jurisdictionSelect.value;
+
+            if (!useCase) {
+                alert('Please select a use case');
+                return;
+            }
+
+            const results = getResults(useCase, jurisdiction);
+            renderResults(results);
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Button click handler
+        submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            displayResults();
+        });
+
+        // Dropdown auto-trigger
+        useCaseSelect.addEventListener('change', displayResults);
+
+        jurisdictionSelect.addEventListener('change', () => {
+            const useCase = useCaseSelect.value;
+            if (useCase) {
+                displayResults();
+            }
+        });
+
+        // Initial load with car purchase example
+        window.addEventListener('load', () => {
+            useCaseSelect.value = 'car-purchase';
+            const results = getResults('car-purchase', 'india');
+            renderResults(results);
+        });
+    </script>
+</body>
+</html>
